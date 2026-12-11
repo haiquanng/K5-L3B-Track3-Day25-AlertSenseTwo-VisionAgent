@@ -20,6 +20,7 @@ Nhóm có hai thành viên theo ngoại lệ coach đã đồng ý, do Quân xá
 - **Phần đã làm** Dựng notebook Kaggle, cấu hình ngrok và cung cấp endpoint cho nhóm chạy lab.
 - **Nội dung phụ trách** Kết nối từ máy cá nhân, số đo `visual_tokens`, latency và bộ nhớ GPU theo `max_pixels`.
 - **Vấn đề đã gặp** Kaggle báo xung đột gói ở bước cài đặt. Nhóm xác nhận hệ thống hoạt động bằng lượt `ping` từ máy cá nhân và các lượt gọi Qwen ghi trong trace.
+- **Điều đã học** Khi dựng endpoint, tôi hiểu cách máy cá nhân gọi Qwen trên Kaggle qua URL ngrok và vì sao phải giữ phiên Kaggle hoạt động trong lúc chạy lab. Khi đối chiếu bảng sweep, tôi thấy mức `max_pixels=100352` dùng 88 visual tokens và vẫn đạt IoU 0,9692 trên ảnh thử. Tôi học được cách chọn mức thấp nhất đã thử mà vùng bằng chứng vẫn đạt ngưỡng IoU 0,5.
 
 ### NguyenXuanDuong-2A202603955
 
