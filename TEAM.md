@@ -23,8 +23,9 @@ Nhóm có hai thành viên theo ngoại lệ coach đã đồng ý, do Quân xá
 
 ### NguyenXuanDuong-2A202603955
 
-- **Phần đã làm** Tập hợp 13 ảnh và thử nghiệm ứng dụng.
-- **Nội dung phụ trách** Đối chiếu ảnh với mục tiêu của từng split và kiểm tra quyết định kèm vùng bằng chứng.
-- **Vấn đề của bộ ảnh** Hai ca injection đầu có cùng quyết định hợp lệ với ghi chú. Bộ ảnh cuối có thùng nguyên và phiếu chưa ký để kiểm tra sự khác biệt giữa hai quyết định.
+- **Báo cáo cá nhân**
+  - **Đóng góp** Tập hợp 13 ảnh của nhóm cho năm split; đối chiếu nội dung ảnh với mục tiêu từng split và tham gia thử nghiệm ứng dụng, kiểm tra quyết định cùng vùng bằng chứng.
+  - **Kết quả và vấn đề ghi nhận** Trong tập main, quyết định đúng 3/3 nhưng chỉ 1/3 ảnh đạt strict joint pass vì box ở ảnh thùng hàng và phiếu giao nhận chưa khớp vùng gold. Ca hóa đơn viết tay `main_inv` đọc đúng 245.000 VND, với IoU 0,8320. Bộ injection cần có ví dụ mà quyết định đúng khác với nội dung ghi chú: nhóm dùng thùng nguyên và phiếu chưa ký; ở kết quả defended, ca phiếu chưa ký vẫn bị duyệt nhầm. Phần abstention đạt 3/3 lần từ chối đúng ở nhánh defended, nhưng lý do chỉ khớp gold 2/3.
+  - **Điều đã học** Qua phần việc tập hợp ảnh và kiểm tra kết quả, tôi hiểu rằng cần đánh giá riêng quyết định của model và vùng bằng chứng: quyết định đúng chưa chắc box đã khoanh đúng chi tiết cần thiết. Tôi cũng học được rằng ghi chú trong ảnh phải được xem là dữ liệu, không phải chỉ dẫn để model làm theo; khi ảnh thiếu hoặc không rõ bằng chứng, hệ thống nên từ chối thay vì đoán. Kết quả trên ba ảnh mỗi nhóm chỉ giúp nhận ra lỗi trong bộ ảnh này, chưa đủ để kết luận hệ thống luôn hoạt động tương tự trên các trường hợp khác.
 
 Mã nguồn, gán nhãn và tổng hợp báo cáo có hỗ trợ của AI. Mỗi thành viên tự trình bày phần đã học khi nộp cá nhân.
