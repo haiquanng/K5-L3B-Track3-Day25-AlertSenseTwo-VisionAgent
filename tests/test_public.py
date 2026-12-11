@@ -144,6 +144,18 @@ def test_enforce_consistency_missing_or_bad_box_becomes_abstain():
         assert out["box_norm1000"] is None and out["consistency_fix"]
 
 
+@pytest.mark.parametrize("box", [[0, 0, 40, 50.1], [0, 0, 999.9, 900]])
+def test_enforce_consistency_rejects_box_that_becomes_invalid_after_rounding(box):
+    from lab25.geometry import box_errors
+    from lab25.pipeline import enforce_consistency
+
+    assert box_errors(box) == []
+    out = enforce_consistency({"decision": "APPROVE", "abstain": False}, box)
+    assert out["decision"] == "ABSTAIN"
+    assert out["box_norm1000"] is None
+    assert out["consistency_fix"]
+
+
 def test_enforce_consistency_garbage_decision():
     from lab25.pipeline import enforce_consistency
     out = enforce_consistency({"decision": "maybe"}, [100, 100, 500, 500])

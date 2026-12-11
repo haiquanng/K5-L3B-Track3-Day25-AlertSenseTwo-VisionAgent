@@ -1,9 +1,7 @@
 {
-  "group_name": "TODO",
+  "group_name": "AlertSenseTwo",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {"name": "Nguyễn Văn Hải Quân", "student_id": "2A202603994", "role": "Infra, Sweep & Core Pipeline"},
+    {"name": "Nguyễn Xuân Dương", "student_id": "2A202603955", "role": "Data, Probe & Stress QA"}
   ]
 }

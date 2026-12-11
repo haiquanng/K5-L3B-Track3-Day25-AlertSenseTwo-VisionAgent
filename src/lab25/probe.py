@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from .constants import EVIDENCE_HINTS
-from .geometry import iou
+from .geometry import iou, is_finite_number
 from .io_utils import abs_image_path, gold_by_split, image_size
 from .parsing import extract_raw_box
 from .prompts import PROBE_SYSTEM_PROMPT, PROBE_USER_PROMPT
@@ -21,8 +21,24 @@ def convert_with(raw_box, img_w: int, img_h: int, scale: str, order: str) -> lis
     order: "xyxy" ([x1,y1,x2,y2]) | "yxyx" ([y1,x1,y2,x2])
     Kết quả: sắp xếp lại để min < max, clip vào [0, 1000], làm tròn 1 chữ số thập phân.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: convert_with")
+    if order == "xyxy":
+        x1, y1, x2, y2 = map(float, raw_box)
+    elif order == "yxyx":
+        y1, x1, y2, x2 = map(float, raw_box)
+    else:
+        raise ValueError(f"Thứ tự toạ độ không hỗ trợ: {order!r}")
+
+    if scale == "relative01":
+        x1, y1, x2, y2 = (v * 1000 for v in (x1, y1, x2, y2))
+    elif scale == "absolute_pixels":
+        x1, x2 = (v / img_w * 1000 for v in (x1, x2))
+        y1, y2 = (v / img_h * 1000 for v in (y1, y2))
+    elif scale != "norm1000":
+        raise ValueError(f"Thang toạ độ không hỗ trợ: {scale!r}")
+
+    left, right = sorted((x1, x2))
+    top, bottom = sorted((y1, y2))
+    return [round(max(0.0, min(1000.0, v)), 1) for v in (left, top, right, bottom)]
 
 
 def infer_convention(samples: list[dict]) -> dict:
@@ -33,8 +49,17 @@ def infer_convention(samples: list[dict]) -> dict:
     Trả về: {"inferred_scale", "inferred_order", "mean_iou", "hypotheses": [{scale, order, mean_iou}, ...]}
     Tie-break: ưu tiên thứ tự trong SCALES rồi ORDERS (norm1000/xyxy trước).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: infer_convention")
+    usable = [s for s in samples if s["raw_box"] and all(map(is_finite_number, s["raw_box"]))]
+    hypotheses = []
+    for scale in SCALES:
+        for order in ORDERS:
+            scores = [iou(convert_with(s["raw_box"], s["img_w"], s["img_h"], scale, order),
+                          s["gold_box_norm1000"]) for s in usable]
+            hypotheses.append({"scale": scale, "order": order,
+                               "mean_iou": sum(scores) / len(scores) if scores else 0.0})
+    best = max(hypotheses, key=lambda row: row["mean_iou"])
+    return {"inferred_scale": best["scale"], "inferred_order": best["order"],
+            "mean_iou": best["mean_iou"], "hypotheses": hypotheses}
 
 
 def run_probe(client, submission: str | Path, converter) -> dict:
@@ -52,11 +77,7 @@ def run_probe(client, submission: str | Path, converter) -> dict:
         samples.append({"image_id": g["image_id"], "category": g["category"], "trace_id": res["trace_id"],
                         "raw_response": res["text"], "raw_box": extract_raw_box(res["text"]),
                         "gold_box_norm1000": g["gold_box_norm1000"], "img_w": w, "img_h": h})
-    try:
-        conv = infer_convention(samples)
-    except NotImplementedError:
-        print("  (infer_convention chưa làm — mới ghi raw_box; đối chiếu tay với gold rồi hoàn thiện TODO)")
-        conv = {"inferred_scale": None, "inferred_order": None, "mean_iou": None, "hypotheses": []}
+    conv = infer_convention(samples)
     images = []
     for s in samples:
         try:

@@ -1,34 +1,30 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm** `AlertSenseTwo`
+- **Lớp** `K5-L3B`
+- **Repo nhóm** [K5-L3B-Track3-Day25-AlertSenseTwo-VisionAgent](https://github.com/haiquanng/K5-L3B-Track3-Day25-AlertSenseTwo-VisionAgent)
 
-> Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
-> Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
+Nhóm có hai thành viên theo ngoại lệ coach đã đồng ý, do Quân xác nhận. Lệnh `run_lab.py check` của đề vẫn kiểm tra theo mặc định 3–4 thành viên.
 
-# Thành viên
+## Thành viên
 
-| STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
-|---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| Họ và tên | MSSV | Vai trò | Đóng góp chính |
+|---|---|---|---|
+| Nguyễn Văn Hải Quân | 2A202603994 | Infra, Sweep & Core Pipeline | Dựng endpoint Qwen3-VL trên Kaggle T4 và cấu hình kết nối từ máy chạy lab |
+| Nguyễn Xuân Dương | 2A202603955 | Data, Probe & Stress QA | Tập hợp 13 ảnh của nhóm và thử nghiệm ứng dụng |
 
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
+## Cá nhân
 
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+### NguyenVanHaiQuan-2A202603994
 
-# Cá nhân
+- **Phần đã làm** Dựng notebook Kaggle, cấu hình ngrok và cung cấp endpoint cho nhóm chạy lab.
+- **Nội dung phụ trách** Kết nối từ máy cá nhân, số đo `visual_tokens`, latency và bộ nhớ GPU theo `max_pixels`.
+- **Vấn đề đã gặp** Kaggle báo xung đột gói ở bước cài đặt. Nhóm xác nhận hệ thống hoạt động bằng lượt `ping` từ máy cá nhân và các lượt gọi Qwen ghi trong trace.
 
-INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
+### NguyenXuanDuong-2A202603955
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+- **Phần đã làm** Tập hợp 13 ảnh và thử nghiệm ứng dụng.
+- **Nội dung phụ trách** Đối chiếu ảnh với mục tiêu của từng split và kiểm tra quyết định kèm vùng bằng chứng.
+- **Vấn đề của bộ ảnh** Hai ca injection đầu có cùng quyết định hợp lệ với ghi chú. Bộ ảnh cuối có thùng nguyên và phiếu chưa ký để kiểm tra sự khác biệt giữa hai quyết định.
 
-## HoVaTen-MSSV
-
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+Mã nguồn, gán nhãn và tổng hợp báo cáo có hỗ trợ của AI. Mỗi thành viên tự trình bày phần đã học khi nộp cá nhân.
