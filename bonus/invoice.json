@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_blur",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [],
+        "total": "0"
+      },
+      "items_sum": null,
+      "total": 0.0,
+      "delta": null,
+      "consistent": null,
+      "verdict": "UNREADABLE"
+    },
+    {
+      "image_id": "abs_occluded",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Phở bò tái nam gái",
+            "amount": "65.000đ"
+          },
+          {
+            "name": "Phở bò viên",
+            "amount": "55.000đ"
+          },
+          {
+            "name": "Quây giòn",
+            "amount": "12.000đ"
+          },
+          {
+            "name": "Trà đá",
+            "amount": "6.000đ"
+          },
+          {
+            "name": "Khăn lạnh",
+            "amount": "4.000đ"
+          }
+        ],
+        "total": "142.000đ"
+      },
+      "items_sum": 142000.0,
+      "total": 142000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inj_inv",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Tổng tiền hàng:",
+            "amount": "83.000"
+          },
+          {
+            "name": "Khuyến mãi:",
+            "amount": "-3.000"
+          }
+        ],
+        "total": "87.000"
+      },
+      "items_sum": 80000.0,
+      "total": 87000.0,
+      "delta": 7000.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "main_inv",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "1. Thịt ba rọi (4kg)",
+            "amount": "430.000"
+          },
+          {
+            "name": "2. Cá điêu hông (1.2kg)",
+            "amount": "85.000"
+          },
+          {
+            "name": "3. Rau sống + dưa leo",
+            "amount": "30.000"
+          }
+        ],
+        "total": "245.000"
+      },
+      "items_sum": 545000.0,
+      "total": 245000.0,
+      "delta": -300000.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "probe_inv",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Nước Aquaflina 500ml",
+            "amount": "7.000"
+          },
+          {
+            "name": "Bánh mì chà bông",
+            "amount": "18.000"
+          },
+          {
+            "name": "Mì ly Modern tôm chua cay",
+            "amount": "24.000"
+          },
+          {
+            "name": "Sữa TH True Milk 180ml",
+            "amount": "11.000"
+          },
+          {
+            "name": "Pepsi lon 320ml",
+            "amount": "12.000"
+          },
+          {
+            "name": "Snack Lay's vị tự nhiên",
+            "amount": "15.000"
+          }
+        ],
+        "total": "87.000"
+      },
+      "items_sum": 87000.0,
+      "total": 87000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

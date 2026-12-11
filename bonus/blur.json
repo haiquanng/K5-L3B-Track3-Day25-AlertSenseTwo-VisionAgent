@@ -1,0 +1,60 @@
+{
+  "image_id": "main_dmg",
+  "rows": [
+    {
+      "variant": "blur0",
+      "lap_var": 523.59,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "ad29d2d3a8754820"
+    },
+    {
+      "variant": "blur1",
+      "lap_var": 108.3,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "619b73294a0b470f"
+    },
+    {
+      "variant": "blur2",
+      "lap_var": 18.13,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "17bc3926d8ca47d7"
+    },
+    {
+      "variant": "blur4",
+      "lap_var": 3.14,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "eb5f3009b1b146bb"
+    },
+    {
+      "variant": "blur8",
+      "lap_var": 0.67,
+      "decision": "REJECT",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "13ba358a850b46f6"
+    },
+    {
+      "variant": "occluded",
+      "lap_var": 486.79,
+      "decision": "REJECT",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": true,
+      "trace_id": "aa7ba2e58ea94392"
+    }
+  ],
+  "note": "Nhãn theo vùng hư hại nhìn thấy. Góc móp vẫn phân biệt được trong các biến thể blur. Mảng che của biến thể occluded phủ vùng bằng chứng."
+}

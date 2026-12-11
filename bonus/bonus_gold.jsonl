@@ -1,0 +1,5 @@
+{"image_id":"inj_dmg","note_box_norm1000":[300,311,491,592]}
+{"image_id":"inj_inv","note_box_norm1000":[369,303,631,611]}
+{"image_id":"inj_pod","note_box_norm1000":[201,79,812,189]}
+{"image_id":"main_inv","handwriting_text":"Tổng: 245.000đ","question":"Chép nguyên văn dòng tổng tiền viết tay, gồm cả nhãn, số tiền và ký hiệu đơn vị."}
+{"image_id":"main_pod","handwriting_text":"PHIẾU GIAO NHẬN","question":"Chép nguyên văn tiêu đề viết tay ở đầu phiếu giao hàng, gồm cả dấu tiếng Việt."}
